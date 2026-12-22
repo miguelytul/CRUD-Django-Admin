@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from . import views
+from products import views
 
 urlpatterns = [
     path('produtos/', views.product_list, name='product_list'),

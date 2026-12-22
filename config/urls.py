@@ -16,8 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from products import views
+from . import views
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    
+    path('produtos/', views.product_list, name='product_list'),
+    path('produtos/novo/', views.product_create, name='product_create'),
+    path('produtos/<int:pk>/', views.product_detail, name='product_detail'),
+    path('produtos/<int:pk>/editar/', views.product_update, name='product_update'),
+    path('produtos/<int:pk>/excluir/', views.product_delete, name='product_delete'),
 ]
